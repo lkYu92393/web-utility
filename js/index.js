@@ -36,6 +36,7 @@ let hashLocation = {
     perkStringConvertor: "js/util/perkStringConvertor.js",
     gravityBall: 'js/fun/gravityBall.js',
     datatableExample: 'js/example/datatable.js',
+    formExample: 'js/example/form.js',
 }
 
 document.addEventListener('DOMContentLoaded', () => {

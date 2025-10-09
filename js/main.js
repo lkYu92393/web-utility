@@ -35,6 +35,7 @@ class MainPage {
             <div>
                 <ul>
                     <li>${createLinkElement("datatableExample", "Datatable")}</li>
+                    <li>${createLinkElement("formExample", "Form")}</li>
                 </ul>
             </div>
         </div>

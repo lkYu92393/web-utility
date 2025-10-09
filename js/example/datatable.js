@@ -149,7 +149,7 @@ class DataTableExamplePage {
         this.#pageEle.appendChild(containerEle);
     }
 
-    #extendDatatableSearch() {
+    #datatableSettingChange() {
         $.extend($.fn.dataTable.ext.type.order, {
             "date-sort-asc": function (val_1, val_2) {
                 const temp_1 = datatableUtil.convertToDate(val_1, 'yyyy-MM-dd')
@@ -162,6 +162,7 @@ class DataTableExamplePage {
                 return temp_1 > temp_2 ? -1 : 1
             }
         });
+        $.fn.DataTable.ext.pager.numbers_length = 3;
     }
 
     createDataTableOne() {
@@ -204,7 +205,7 @@ class DataTableExamplePage {
         loadScript('https://code.jquery.com/jquery-3.7.1.slim.min.js', () => {
             loadScript('https://cdn.datatables.net/2.1.5/js/dataTables.min.js', () => {
                 this.#host.appendChild(this.#pageEle);
-                this.#extendDatatableSearch();
+                this.#datatableSettingChange();
             });
         });
         history.pushState({}, null, "#datatableExample")
