@@ -13,6 +13,19 @@ const loadScript = (path, callback = () => {}) => {
     }
 }
 
+const loadStyleSheet = (path) => {
+    // Create a new link element
+    const link = document.createElement('link');
+    
+    // Set the attributes for the link element
+    link.rel = 'stylesheet';
+    link.href = path;
+    link.type = 'text/css';
+
+    // Append the link to the head of the document
+    document.head.appendChild(link);
+}
+
 let host = null;
 let currentPage = null;
 let classPage = {};
@@ -22,6 +35,7 @@ let hashLocation = {
     passwordGenerator: "js/util/passwordGenerator.js",
     perkStringConvertor: "js/util/perkStringConvertor.js",
     gravityBall: 'js/fun/gravityBall.js',
+    datatableExample: 'js/example/datatable.js',
 }
 
 document.addEventListener('DOMContentLoaded', () => {

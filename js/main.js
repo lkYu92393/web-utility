@@ -30,6 +30,14 @@ class MainPage {
                 </ul>
             </div>
         </div>
+        <div class="section">
+            <div>Example</div>
+            <div>
+                <ul>
+                    <li>${createLinkElement("datatableExample", "Datatable")}</li>
+                </ul>
+            </div>
+        </div>
         `;
         this.#pageEle.appendChild(utlEle);
     }
