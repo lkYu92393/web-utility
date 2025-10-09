@@ -56,7 +56,6 @@ class GravityBallPage {
     };
 
     draw(that) {
-        console.log("Run draw");
         that.draw_current_frame();
   
         that.t += that.envSetting.dt;
