@@ -24,7 +24,15 @@ body > div {
     background-color: var(--main-bg-color);
     width: 800px;
     height: 100vh;
+}
+
+.section > div {
     padding: 0 20px;
+}
+
+.section > div:first-child {
+    background-color: lightgray;
+    padding: 10px 20px;
 }
 
 /* utility */

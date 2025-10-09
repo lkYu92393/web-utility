@@ -13,77 +13,46 @@ const loadScript = (path, callback = () => {}) => {
     }
 }
 
-class MainPage {
-    #host = null;
-    #pageEle = null;
-    constructor(cssSelector) {
-        const hostEle = document.querySelector(cssSelector);
-        this.#host = hostEle;
-        this.#createPageEle();
-    }
-
-    #createPageEle() {
-        this.#pageEle = document.createElement('div');
-        const utlEle = document.createElement('div');
-        utlEle.innerHTML = `
-        <div class="section">
-            <div>Utility Page</div>
-            <div>
-                <ul>
-                    <li>${createLinkElement("passwordGenerator", "Password Generator")}</li>
-                    <li><span ref="2" onclick="goToPage(this)">FO76 Perk String Convert</span></li>
-                </ul>
-            </div>
-        </div>
-        `;
-        this.#pageEle.appendChild(utlEle);
-    }
-
-    attach() {
-        this.#host.appendChild(this.#pageEle);
-    }
-
-    detach() {
-        this.#host.innerHTML = '';
-    }
-}
-
 let host = null;
 let currentPage = null;
-let classPage = {
-    main: MainPage
-};
+let classPage = {};
 let hashLocation = {
+    '': "js/main.js",
+    main: "js/main.js",
     passwordGenerator: "js/util/passwordGenerator.js",
+    perkStringConvertor: "js/util/perkStringConvertor.js",
+    gravityBall: 'js/fun/gravityBall.js',
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    goToPage(location.hash);
     window.onpopstate = () => {
         goToPage(location.hash);
     }
+    loadScript(hashLocation.main, () => {
+        goToPage(location.hash);
+    });
 })
 
 const createLinkElement = (pagename, textContent) => {
     return `<span onclick="goToPage('${pagename}')">${textContent}</span>`
 }
 
+const attachPage = (pageName) => {
+    if (currentPage) {
+        currentPage.detach();
+    }
+    currentPage = new classPage[pageName]('#content');
+    currentPage.attach();
+}
+
 const goToPage = (pageName) => {
     if (!pageName) {
         pageName = 'main';
-        if (currentPage) {
-            currentPage.detach();
-        }
-        currentPage = new classPage[pageName]('#content');
-        currentPage.attach();
+        attachPage(pageName);
     } else {
         pageName = pageName.replace('#', '');
         loadScript(hashLocation[pageName], () => {
-            if (currentPage) {
-                currentPage.detach();
-            }
-            currentPage = new classPage[pageName]('#content');
-            currentPage.attach();
+            attachPage(pageName);
         })
     }
 }

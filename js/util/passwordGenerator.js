@@ -1,17 +1,20 @@
 class PasswordGeneratorPage {
     #host = null;
+    #title = null;
     #pageEle = null;
     constructor(cssSelector) {
         const hostEle = document.querySelector(cssSelector);
         this.#host = hostEle;
+        this.#title = "Password Generator";
         this.#createPageEle();
     }
 
     #createPageEle() {
         this.#pageEle = document.createElement('div');
         const containerEle = document.createElement('div');
+        containerEle.className = 'section';
         containerEle.innerHTML = `
-            <div>Password Generator</div>
+            <div>${this.#title}</div>
         `;
         const contentEle = document.createElement('div');
         contentEle.innerHTML = `
@@ -77,6 +80,7 @@ class PasswordGeneratorPage {
     }
 
     attach() {
+        document.querySelector('title').textContent = this.#title;
         this.#host.appendChild(this.#pageEle);
         history.pushState({}, null, "#passwordGenerator")
     }
