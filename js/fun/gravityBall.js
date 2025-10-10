@@ -33,7 +33,7 @@ class GravityBallPage {
         const containerEle = document.createElement('div');
         containerEle.style = "display:flex;";
         containerEle.innerHTML = `
-        <canvas id="myCanvas" width="${this.envSetting.width}" height="${this.envSetting.height}"></canvas>
+        <canvas style="margin:auto;" id="myCanvas" width="${this.envSetting.width}" height="${this.envSetting.height}"></canvas>
         `;
         this.#pageEle.appendChild(containerEle);
     }
@@ -66,7 +66,7 @@ class GravityBallPage {
             that.dy = -that.envSetting.elasticConstant * that.dy;
         }
         if (that.x <= that.envSetting.ballRadius || that.x >= that.ctx.canvas.width - that.envSetting.ballRadius) {
-            that.dx = -that.envSetting.elastic_constant * that.dx;
+            that.dx = -that.envSetting.elasticConstant * that.dx;
         }
   
         that.x += that.dx;
