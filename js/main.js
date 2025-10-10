@@ -27,6 +27,10 @@ class MainPage {
             <div>
                 <ul>
                     <li>${createLinkElement("gravityBall", "Ball Under Gravity")}</li>
+                    <li>${createLinkElement("breakout", "Breakout (not working)")}</li>
+                    <li><a href="html/fun/particle_simulation.html">2D Gas Molecule</a></li>
+                    <li><a href="html/fun/breakout.html">Breakout</a></li>
+                    <li><a href="html/fun/tetris.html">Tetris</a></li>
                 </ul>
             </div>
         </div>

@@ -35,6 +35,7 @@ let hashLocation = {
     passwordGenerator: "js/util/passwordGenerator.js",
     perkStringConvertor: "js/util/perkStringConvertor.js",
     gravityBall: 'js/fun/gravityBall.js',
+    breakout: 'js/fun/breakout.js',
     datatableExample: 'js/example/datatable.js',
     formExample: 'js/example/form.js',
 }
