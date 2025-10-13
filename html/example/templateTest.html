@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="content">
+
+    </div>
+    <template id="referenceOne">
+        <div>this is a template</div>
+    </template>
+</body>
+<script>
+    
+document.addEventListener('DOMContentLoaded', () => {
+    const templateClone = document.getElementById('referenceOne').content.cloneNode(true);
+    document.getElementById('content').appendChild(templateClone);
+});
+</script>
+</html>
