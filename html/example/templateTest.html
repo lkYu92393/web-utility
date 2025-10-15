@@ -7,9 +7,13 @@
 </head>
 <body>
     <div id="content">
-
+        <div>Outside div</div>
+        <div id="targetDiv"></div>
     </div>
     <template id="referenceOne">
+        <style>
+            div { color: red; }
+        </style>
         <div>this is a template</div>
     </template>
 </body>
@@ -17,7 +21,7 @@
     
 document.addEventListener('DOMContentLoaded', () => {
     const templateClone = document.getElementById('referenceOne').content.cloneNode(true);
-    document.getElementById('content').appendChild(templateClone);
+    document.getElementById('targetDiv').appendChild(templateClone);
 });
 </script>
 </html>
